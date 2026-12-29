@@ -8,10 +8,14 @@ export function proxy(pedido: NextRequest) {
   const id = crypto.randomUUID()
   pedido.cookies.set(COOKIE, id) // a página desta mesma visita já enxerga
   const resposta = NextResponse.next({ request: { headers: pedido.headers } })
+  const https = pedido.nextUrl.protocol === 'https:'
   resposta.cookies.set(COOKIE, id, {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: pedido.nextUrl.protocol === 'https:',
+    // O portfólio abre este site em um iframe. Sem isto, o navegador bloqueia o cookie
+    // e cada clique cairia em uma loja nova. Particionado, ele não serve para rastrear ninguém.
+    sameSite: https ? 'none' : 'lax',
+    partitioned: https,
+    secure: https,
     maxAge: 60 * 60 * 24 * 7,
     path: '/',
   })
