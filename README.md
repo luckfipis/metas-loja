@@ -2,6 +2,8 @@
 
 Painel que responde a pergunta de quem abre a loja: **quanto precisamos vender hoje para bater a meta do mês?**
 
+[Abrir o site](https://metas-loja.vercel.app/)
+
 ![Painel com uma fita métrica amarela que mostra quanto da meta já foi vendido, o gráfico de cada dia, a equipe e o formulário de venda.](docs/painel.png)
 
 ## O problema
